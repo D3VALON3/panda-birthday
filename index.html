@@ -1,166 +1,895 @@
-<!-- ... existing code ... -->
-  <!-- Embedded Configuration (Production-ready for GitHub Pages) -->
-  <script id="birthday-config" type="application/json">
-  {
-    "unlockTimestamp": "2026-12-13T00:00:00",
-    "photoSrc": "./photo.jpg",
-    "photoCaption": "My Favourite Person Since 2005 🐼🎀",
-    "wishText": "Happiest Birthday to my favourite person in the world! 🐼🎀❤️\n\nAaj ka din tumhara hai, toh I hope tumhara poora din lots of happiness, cute little surprises, chocolates, smiles aur unlimited pampering se bhara ho. Hehe! 🤭💗\n\nTumhari chhoti-badi har wish poori ho... waise of course hogi hi, mai hoon na tumhare saath! Hehe. ❤️ Aur mai apni poori jaan laga dunga tumhe duniya ki saari khushiyan de paun. I just want to see you happy, always. Tumhari smile mere liye bohot precious hai, so please keep smiling like this forever. 🥹\n\nAur haan, apna khayal thoda extra rakha karo, okay? Time pe khana, achhe se sona, zyada overthink nahi karna aur khud ko unnecessary stress bilkul nahi dena. You deserve all the love and care in this world. 🎀\n\nBade ho jao kitne bhi, mere liye toh tum wahi rahoge, meri cute si baby Panda! Hehe. 🐼🤏🏻\n\nI love you so so muchhh! ❤️ And I really wish ki tumhara har ek birthday mai tumhare saath bitaun. Har saal, har birthday, naye memories, lots of laughter aur bohot saara pyaar. I hope we get to celebrate countless birthdays together. 🥹💗\n\nSending you the biggest, tightest and warmest hug everrr! 🫂\n\nHappiest Birthday once again, my baby Panda! Stay happy, stay blessed and keep being the adorable little you. 🎂💕"
-  }
-  </script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 21st Birthday, Baby Panda! 🐼🎀</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-night: #0b0714;
+      --bg-lit: #fff5f7;
+      --rose-deep: #be123c;
+      --rose-soft: #fda4af;
+      --gold: #f59e0b;
+    }
 
-  <!-- Starry Ambient Canvas & Fullscreen Confetti Canvas -->
-  <canvas id="star-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
-<!-- ... existing code ... -->
-      <!-- Polaroid Photo Frame (Hides gracefully if ./photo.jpg is not uploaded) -->
-      <div id="polaroid-wrapper" class="max-w-xs mx-auto bg-cream p-3 pb-4 rounded-2xl border-2 border-rosegold/60 shadow-glow -rotate-1">
-        <div id="polaroid-media-box" class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-blush flex items-center justify-center">
-          <img
-            id="polaroid-img"
-            src="./photo.jpg"
-            alt="Birthday Memory"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <p id="polaroid-caption-display" class="font-script text-2xl text-center text-stone-800 mt-2.5">
-          My Favourite Person Since 2005 🐼🎀
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-night);
+      color: #fff;
+      transition: background-color 1.4s ease, color 1.2s ease;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body.room-lit {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 45%, #fffbeb 100%);
+      color: #1f2937;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* Starry Night Background */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #fde68a, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, #fbcfe8, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 230px 80px, #ffffff, rgba(0,0,0,0));
+      background-size: 260px 260px;
+      animation: twinkle 5s infinite alternate ease-in-out;
+      transition: opacity 1.2s ease;
+      z-index: 0;
+    }
+
+    body.room-lit .stars {
+      opacity: 0;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 0.95; }
+    }
+
+    /* Candle Flame Animation */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      25% { transform: scale(1.06, 0.94) rotate(2deg); opacity: 1; }
+      50% { transform: scale(0.95, 1.05) rotate(-1deg); opacity: 0.9; }
+      75% { transform: scale(1.04, 0.96) rotate(3deg); opacity: 1; }
+    }
+
+    .flame {
+      transform-origin: 50% 100%;
+      animation: flicker 0.9s infinite ease-in-out;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .flame.blown-out {
+      opacity: 0 !important;
+      transform: scale(0) !important;
+      animation: none;
+    }
+
+    /* Smoke puff */
+    @keyframes riseSmoke {
+      0% { opacity: 0.8; transform: translateY(0) scale(0.6); }
+      100% { opacity: 0; transform: translateY(-34px) scale(1.6); }
+    }
+
+    .smoke {
+      opacity: 0;
+    }
+
+    .smoke.active {
+      animation: riseSmoke 1.4s ease-out forwards;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Cake Slice Guide Pulse */
+    @keyframes dashMove {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .cut-guide {
+      animation: dashMove 1s linear infinite;
+    }
+
+    /* Envelope / Wax Seal */
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(190, 18, 60, 0.45); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(190, 18, 60, 0); }
+    }
+
+    .wax-seal-btn {
+      animation: pulseSeal 2.2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-rose-200 selection:text-rose-900">
+
+  <div class="stars"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Top Audio Control (Shown once candles are blown out) -->
+  <div id="top-controls" class="fixed top-4 right-4 z-40 hidden">
+    <button id="music-btn" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md text-rose-700 shadow-lg border border-rose-200 text-xs font-semibold active:scale-95 transition">
+      <span id="music-icon">🎵</span>
+      <span id="music-label">Playing Music</span>
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ACT 1: MIDNIGHT LOCK SCREEN (12:00 AM • 13 DECEMBER 2026) -->
+  <!-- ========================================================= -->
+  <section id="act1-lock" class="fixed inset-0 z-30 flex flex-col items-center justify-center px-6 text-center bg-[#0b0714] transition-all duration-700">
+    <div class="stars"></div>
+
+    <div class="relative z-10 max-w-sm w-full space-y-6">
+      <!-- Glowing Moon -->
+      <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-tr from-amber-200 via-yellow-100 to-white shadow-[0_0_50px_rgba(253,224,71,0.45)] flex items-center justify-center text-4xl select-none">
+        🌙
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-xs uppercase tracking-[0.25em] text-amber-300/90 font-semibold">13th December • Midnight</p>
+        <h1 class="font-serif-display text-4xl sm:text-5xl font-bold text-white leading-tight">
+          For My Baby Panda 🐼
+        </h1>
+        <p id="lock-subtitle" class="text-sm text-purple-200/80 leading-relaxed">
+          Patience, birthday girl... your 21st chapter unlocks right at 12:00 AM.
         </p>
       </div>
 
+      <!-- Live Countdown Boxes -->
+      <div id="countdown-grid" class="grid grid-cols-3 gap-3 pt-2">
+        <div class="bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl py-3.5 px-2">
+          <div id="cd-hours" class="text-2xl sm:text-3xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-wider text-purple-300/70 mt-1">Hours</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl py-3.5 px-2">
+          <div id="cd-mins" class="text-2xl sm:text-3xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-wider text-purple-300/70 mt-1">Minutes</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl py-3.5 px-2">
+          <div id="cd-secs" class="text-2xl sm:text-3xl font-bold text-rose-300 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-wider text-purple-300/70 mt-1">Seconds</div>
+        </div>
+      </div>
+
+      <!-- Unlock Action Button -->
+      <div class="pt-3">
+        <button id="midnight-unlock-btn" disabled class="w-full py-4 px-6 rounded-2xl font-semibold text-sm tracking-wide transition-all duration-300 bg-white/10 text-white/40 border border-white/10 cursor-not-allowed">
+          🔒 Unlocks at 12:00 AM
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CELEBRATION FLOW (ACTS 2, 3 & 4)                     -->
+  <!-- ========================================================= -->
+  <main id="experience-flow" class="hidden relative z-10 max-w-md mx-auto px-5 pt-12 pb-24 space-y-16">
+
+    <!-- ACT 2: MAKE A WISH & BLOW OUT THE CANDLES -->
+    <section id="act2-candles" class="text-center space-y-6 pt-4">
+      <div class="space-y-2">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-rose-500/20 text-rose-300 border border-rose-400/30" id="chapter-badge">
+          Chapter 21 • Make A Wish
+        </span>
+        <h2 id="candle-heading" class="font-serif-display text-3xl sm:text-4xl font-bold leading-tight">
+          Close your eyes & blow out your candles ✨
+        </h2>
+        <p id="candle-subtext" class="text-sm opacity-80 max-w-xs mx-auto">
+          Use your phone's mic to blow them out, or tap the flames!
+        </p>
+      </div>
+
+      <!-- Interactive Candle Cake SVG -->
+      <div class="relative mx-auto w-72 h-64 flex items-center justify-center select-none">
+        <svg id="candle-cake-svg" viewBox="0 0 300 260" class="w-full h-full overflow-visible">
+          <!-- Ambient Glow Behind Flames -->
+          <circle id="candle-halo" cx="150" cy="65" r="75" fill="url(#flameHalo)" opacity="0.75" />
+          <defs>
+            <radialGradient id="flameHalo">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Cake Plate -->
+          <ellipse cx="150" cy="232" rx="125" ry="16" fill="#e2e8f0" />
+          <ellipse cx="150" cy="229" rx="115" ry="12" fill="#ffffff" />
+
+          <!-- Bottom Tier -->
+          <rect x="52" y="160" width="196" height="68" rx="14" fill="#be123c" />
+          <path d="M52 174 Q76 190 100 174 T148 174 T196 174 T248 174 L248 164 Q248 160 240 160 L60 160 Q52 160 52 164 Z" fill="#ffe4e6" />
+          <!-- Gold Pearls -->
+          <circle cx="80" cy="205" r="4" fill="#fde68a" />
+          <circle cx="115" cy="208" r="4" fill="#fde68a" />
+          <circle cx="150" cy="209" r="4" fill="#fde68a" />
+          <circle cx="185" cy="208" r="4" fill="#fde68a" />
+          <circle cx="220" cy="205" r="4" fill="#fde68a" />
+
+          <!-- Top Tier -->
+          <rect x="78" y="102" width="144" height="60" rx="12" fill="#fda4af" />
+          <path d="M78 115 Q96 128 114 115 T150 115 T186 115 T222 115 L222 106 Q222 102 214 102 L86 102 Q78 102 78 106 Z" fill="#fff1f2" />
+
+          <!-- Cute Panda Emblem on Cake -->
+          <circle cx="150" cy="136" r="14" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+          <circle cx="139" cy="125" r="4.5" fill="#1f2937" />
+          <circle cx="161" cy="125" r="4.5" fill="#1f2937" />
+          <circle cx="145" cy="135" r="2" fill="#1f2937" />
+          <circle cx="155" cy="135" r="2" fill="#1f2937" />
+          <ellipse cx="150" cy="139" rx="2.5" ry="1.5" fill="#1f2937" />
+          <circle cx="141" cy="139" r="2.2" fill="#fb7185" opacity="0.7" />
+          <circle cx="159" cy="139" r="2.2" fill="#fb7185" opacity="0.7" />
+
+          <!-- Left Candle -->
+          <g class="candle-unit cursor-pointer" data-candle="0">
+            <rect x="104" y="62" width="12" height="40" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+            <line x1="110" y1="54" x2="110" y2="62" stroke="#1f2937" stroke-width="2" />
+            <path id="flame-0" class="flame" d="M110 34 C116 43 116 51 110 54 C104 51 104 43 110 34 Z" fill="#f97316" />
+            <path class="flame" d="M110 40 C113 45 113 50 110 52 C107 50 107 45 110 40 Z" fill="#fef08a" />
+            <circle id="smoke-0" class="smoke" cx="110" cy="48" r="5" fill="#cbd5e1" />
+          </g>
+
+          <!-- Center "21" Candle -->
+          <g class="candle-unit cursor-pointer" data-candle="1">
+            <rect x="142" y="54" width="16" height="48" rx="5" fill="#ffe4e6" stroke="#be123c" stroke-width="2" />
+            <text x="150" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">21</text>
+            <line x1="150" y1="45" x2="150" y2="54" stroke="#1f2937" stroke-width="2" />
+            <path id="flame-1" class="flame" d="M150 23 C157 33 157 42 150 45 C143 42 143 33 150 23 Z" fill="#f97316" />
+            <path class="flame" d="M150 30 C154 36 154 41 150 43 C146 41 146 36 150 30 Z" fill="#fef08a" />
+            <circle id="smoke-1" class="smoke" cx="150" cy="39" r="6" fill="#cbd5e1" />
+          </g>
+
+          <!-- Right Candle -->
+          <g class="candle-unit cursor-pointer" data-candle="2">
+            <rect x="184" y="62" width="12" height="40" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+            <line x1="190" y1="54" x2="190" y2="62" stroke="#1f2937" stroke-width="2" />
+            <path id="flame-2" class="flame" d="M190 34 C196 43 196 51 190 54 C184 51 184 43 190 34 Z" fill="#f97316" />
+            <path class="flame" d="M190 40 C193 45 193 50 190 52 C187 50 187 45 190 40 Z" fill="#fef08a" />
+            <circle id="smoke-2" class="smoke" cx="190" cy="48" r="5" fill="#cbd5e1" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Blow Controls -->
+      <div id="blow-controls" class="space-y-3">
+        <button id="mic-btn" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-semibold text-sm shadow-lg shadow-rose-500/30 active:scale-95 transition">
+          🎙️ Enable Mic to Blow Candles
+        </button>
+        <p id="mic-status" class="text-xs text-amber-200/90 hidden">Listening... blow gently into your phone's mic! 💨</p>
+        <button id="tap-blow-btn" class="w-full py-3 px-5 rounded-2xl bg-white/10 hover:bg-white/15 text-white/90 border border-white/15 font-medium text-xs active:scale-95 transition">
+          💨 Or Tap Here to Blow Candles
+        </button>
+      </div>
+    </section>
+
+    <!-- ACT 3: CUT THE CAKE & BRANCHING CHOICE -->
+    <section id="act3-cake-cut" class="hidden space-y-6">
+      <div class="bg-white/85 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-rose-200/80 text-center space-y-5">
+        <div class="space-y-1">
+          <span class="text-xs font-bold uppercase tracking-widest text-rose-500">Sweetest Tradition</span>
+          <h3 class="font-serif-display text-3xl font-bold text-stone-900">Cut Your Birthday Cake 🎂</h3>
+          <p id="cut-instruction" class="text-xs text-stone-600">Swipe across the cake or tap the slice button below</p>
+        </div>
+
+        <!-- Dedicated Non-Overlapping Pill Badge Above Cake -->
+        <div id="slice-badge-wrapper" class="flex justify-center pt-1">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 text-xs font-semibold shadow-sm">
+            🔪 Swipe or Tap Cake to Slice!
+          </span>
+        </div>
+
+        <!-- Cake Cutting Interactive Stage -->
+        <div id="cake-cut-zone" class="relative mx-auto w-72 pt-2 pb-2 select-none touch-none cursor-pointer">
+          <svg viewBox="0 0 300 220" class="w-full h-auto overflow-visible">
+            <!-- Plate -->
+            <ellipse cx="150" cy="198" rx="125" ry="15" fill="#e2e8f0" />
+            <ellipse cx="150" cy="195" rx="115" ry="11" fill="#ffffff" />
+
+            <!-- Left Main Cake Half -->
+            <g id="cake-left-half" class="transition-transform duration-700">
+              <rect x="52" y="128" width="196" height="66" rx="14" fill="#be123c" />
+              <path d="M52 142 Q76 156 100 142 T148 142 T196 142 T248 142 L248 132 Q248 128 240 128 L60 128 Q52 128 52 132 Z" fill="#ffe4e6" />
+              <circle cx="80" cy="172" r="4" fill="#fde68a" />
+              <circle cx="115" cy="175" r="4" fill="#fde68a" />
+              <circle cx="150" cy="176" r="4" fill="#fde68a" />
+              <circle cx="185" cy="175" r="4" fill="#fde68a" />
+              <circle cx="220" cy="172" r="4" fill="#fde68a" />
+
+              <rect x="78" y="72" width="144" height="58" rx="12" fill="#fda4af" />
+              <path d="M78 85 Q96 97 114 85 T150 85 T186 85 T222 85 L222 76 Q222 72 214 72 L86 72 Q78 72 78 76 Z" fill="#fff1f2" />
+
+              <!-- Panda Face -->
+              <circle cx="150" cy="105" r="13" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+              <circle cx="140" cy="95" r="4" fill="#1f2937" />
+              <circle cx="160" cy="95" r="4" fill="#1f2937" />
+              <circle cx="145" cy="104" r="1.8" fill="#1f2937" />
+              <circle cx="155" cy="104" r="1.8" fill="#1f2937" />
+              <ellipse cx="150" cy="108" rx="2.2" ry="1.4" fill="#1f2937" />
+
+              <!-- Unlit Candles -->
+              <rect x="104" y="34" width="12" height="38" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+              <line x1="110" y1="27" x2="110" y2="34" stroke="#1f2937" stroke-width="2" />
+
+              <rect x="142" y="26" width="16" height="46" rx="5" fill="#ffe4e6" stroke="#be123c" stroke-width="2" />
+              <text x="150" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">21</text>
+              <line x1="150" y1="19" x2="150" y2="26" stroke="#1f2937" stroke-width="2" />
+
+              <rect x="184" y="34" width="12" height="38" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+              <line x1="190" y1="27" x2="190" y2="34" stroke="#1f2937" stroke-width="2" />
+            </g>
+
+            <!-- Cut Guide Line -->
+            <line id="cut-guide-line" x1="138" y1="68" x2="188" y2="196" stroke="#9f1239" stroke-width="3.5" stroke-dasharray="6 6" class="cut-guide" />
+          </svg>
+        </div>
+
+        <button id="cut-cake-btn" class="w-full py-3.5 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-md active:scale-95 transition">
+          🔪 Cut the First Slice
+        </button>
+
+        <!-- Branching Choice After Slicing -->
+        <div id="bite-choice-box" class="hidden pt-2 space-y-4 border-t border-rose-100">
+          <p class="font-serif-display text-2xl font-bold text-stone-800">
+            First bite goes to... 🍰
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <button id="choice-self" class="py-3.5 px-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-semibold text-xs sm:text-sm active:scale-95 transition">
+              Eat it myself 🍰
+            </button>
+            <button id="choice-you" class="py-3.5 px-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs sm:text-sm shadow-md active:scale-95 transition">
+              Offer it to You ❤️
+            </button>
+          </div>
+        </div>
+
+        <!-- Choice Outcome Message -->
+        <div id="bite-outcome-box" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-stone-800 space-y-2">
+          <div id="bite-outcome-emoji" class="text-3xl"></div>
+          <p id="bite-outcome-text" class="text-sm font-medium leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: 21 YEARS SINCE 2005 & SEALED BIRTHDAY WISH -->
+    <section id="act4-letter" class="hidden space-y-8">
+      <!-- 2005 -> 2026 Milestone Banner -->
+      <div class="bg-white/85 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-amber-200/80 text-center space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-wider uppercase">
+          2005 — 2026
+        </span>
+        <h3 class="font-serif-display text-3xl font-bold text-stone-900">
+          21 Years of Being Magical ✨
+        </h3>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          You came a long way since 2005—growing into the sweetest, strongest, most adorable soul I know.
+        </p>
+
+        <div class="grid grid-cols-3 gap-2.5 pt-2">
+          <div class="rounded-2xl bg-rose-50 border border-rose-100 p-3">
+            <div class="text-xl font-bold text-rose-700">21</div>
+            <div class="text-[11px] text-stone-500 font-medium">Years</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-3">
+            <div class="text-xl font-bold text-amber-700">252</div>
+            <div class="text-[11px] text-stone-500 font-medium">Months</div>
+          </div>
+          <div class="rounded-2xl bg-pink-50 border border-pink-100 p-3">
+            <div class="text-xl font-bold text-pink-700">7,670</div>
+            <div class="text-[11px] text-stone-500 font-medium">Days</div>
+          </div>
+        </div>
+
+        <!-- Optional Polaroid Frame (Auto-hides cleanly if photo.jpg is absent) -->
+        <div id="polaroid-wrapper" class="pt-3">
+          <div class="mx-auto max-w-[250px] bg-white p-3 pb-4 rounded-xl shadow-md border border-stone-200 rotate-1">
+            <div class="aspect-square w-full overflow-hidden rounded-lg bg-rose-50">
+              <img id="polaroid-img" src="./photo.jpg" alt="Birthday Memory" class="w-full h-full object-cover" />
+            </div>
+            <p id="polaroid-caption-display" class="font-script text-2xl text-center text-stone-800 mt-3">
+              My Favourite Person Since 2005 🐼🎀
+            </p>
+          </div>
+        </div>
+      </div>
+
       <!-- Wax-Sealed Birthday Wish Card -->
-<!-- ... existing code ... -->
-      // Render wish text and Polaroid photo (hides Polaroid frame gracefully if photo.jpg is not uploaded)
-      function renderContent() {
-        document.getElementById('wish-text-display').textContent = config.wishText;
-        document.getElementById('polaroid-caption-display').textContent = config.photoCaption;
+      <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-rose-200 space-y-5 relative overflow-hidden">
+        <div class="text-center space-y-1">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-rose-500">A Letter For You</p>
+          <h3 class="font-serif-display text-3xl font-bold text-stone-900">Read Your Birthday Wish 💌</h3>
+        </div>
 
-        const polaroidWrapper = document.getElementById('polaroid-wrapper');
-        const imgEl = document.getElementById('polaroid-img');
-        imgEl.src = config.photoSrc || './photo.jpg';
-        imgEl.onerror = function () {
-          if (polaroidWrapper) polaroidWrapper.classList.add('hidden');
-        };
-      }
+        <!-- Sealed State -->
+        <div id="letter-sealed-view" class="py-8 flex flex-col items-center justify-center space-y-4">
+          <button id="open-seal-btn" class="wax-seal-btn w-24 h-24 rounded-full bg-gradient-to-br from-rose-600 via-red-700 to-rose-900 text-amber-100 border-4 border-amber-300/60 flex flex-col items-center justify-center shadow-xl cursor-pointer active:scale-95 transition">
+            <span class="text-2xl">🐼</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest mt-0.5">Tap Seal</span>
+          </button>
+          <p class="text-xs text-stone-500">Tap the wax seal to open your birthday letter</p>
+        </div>
 
-      // =========================================================
-      // BUILT-IN WEB AUDIO API MUSIC-BOX 'HAPPY BIRTHDAY' MELODY
-      // =========================================================
-      const musicBtn = document.getElementById('music-btn');
-      const musicLabel = document.getElementById('music-label');
-      const musicIcon = document.getElementById('music-icon');
+        <!-- Unsealed Letter Content -->
+        <div id="letter-open-view" class="hidden space-y-5">
+          <div class="h-px w-full bg-gradient-to-r from-transparent via-rose-300 to-transparent"></div>
+          <div id="wish-text-display" class="text-sm sm:text-[15px] text-stone-800 leading-relaxed whitespace-pre-line font-normal"></div>
+          <div class="pt-3 flex justify-center">
+            <button id="replay-confetti-btn" class="px-5 py-2.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 font-semibold text-xs active:scale-95 transition">
+              🎉 Celebrate Again (More Confetti!)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      let isMusicPlaying = false;
-      let synthCtx = null;
-      let synthTimer = null;
+  </main>
 
-      // Happy Birthday melody frequencies & durations (ms)
-      const bdayNotes = [
-        { f: 261.63, d: 350 }, { f: 261.63, d: 200 }, { f: 293.66, d: 550 }, { f: 261.63, d: 550 }, { f: 349.23, d: 550 }, { f: 329.63, d: 950 },
-        { f: 261.63, d: 350 }, { f: 261.63, d: 200 }, { f: 293.66, d: 550 }, { f: 261.63, d: 550 }, { f: 392.00, d: 550 }, { f: 349.23, d: 950 },
-        { f: 261.63, d: 350 }, { f: 261.63, d: 200 }, { f: 523.25, d: 550 }, { f: 440.00, d: 550 }, { f: 349.23, d: 550 }, { f: 329.63, d: 550 }, { f: 293.66, d: 900 },
-        { f: 466.16, d: 350 }, { f: 466.16, d: 200 }, { f: 440.00, d: 550 }, { f: 349.23, d: 550 }, { f: 392.00, d: 550 }, { f: 349.23, d: 1000 }
-      ];
-      let noteIdx = 0;
+  <script>
+    // =========================================================
+    // CONFIGURATION & BIRTHDAY WISH
+    // =========================================================
+    const config = {
+      unlockISO: '2026-12-13T00:00:00',
+      photoSrc: './photo.jpg',
+      photoCaption: 'My Favourite Person Since 2005 🐼🎀',
+      wishText: `Happiest Birthday to my favourite person in the world! 🐼🎀❤️
 
-      function startBirthdaySynth() {
-        try {
-          if (!synthCtx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            synthCtx = new AC();
-          }
-          if (synthCtx.state === 'suspended') synthCtx.resume();
-          clearTimeout(synthTimer);
+Aaj ka din tumhara hai, toh I hope tumhara poora din lots of happiness, cute little surprises, chocolates, smiles aur unlimited pampering se bhara ho. Hehe! 🤭💗
 
-          function playNext() {
-            if (!isMusicPlaying) return;
-            const note = bdayNotes[noteIdx % bdayNotes.length];
-            noteIdx++;
+Tumhari chhoti-badi har wish poori ho... waise of course hogi hi, mai hoon na tumhare saath! Hehe. ❤️ Aur mai apni poori jaan laga dunga tumhe duniya ki saari khushiyan de paun. I just want to see you happy, always. Tumhari smile mere liye bohot precious hai, so please keep smiling like this forever. 🥹
 
-            const now = synthCtx.currentTime;
-            const osc = synthCtx.createOscillator();
-            const overtone = synthCtx.createOscillator();
-            const gain = synthCtx.createGain();
-            const overtoneGain = synthCtx.createGain();
+Aur haan, apna khayal thoda extra rakha karo, okay? Time pe khana, achhe se sona, zyada overthink nahi karna aur khud ko unnecessary stress bilkul nahi dena. You deserve all the love and care in this world. 🎀
 
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(note.f, now);
+Bade ho jao kitne bhi, mere liye toh tum wahi rahoge, meri cute si baby Panda! Hehe. 🐼🤏🏻
 
-            overtone.type = 'triangle';
-            overtone.frequency.setValueAtTime(note.f * 2, now);
-            overtoneGain.gain.setValueAtTime(0.014, now);
+I love you so so muchhh! ❤️ And I really wish ki tumhara har ek birthday mai tumhare saath bitaun. Har saal, har birthday, naye memories, lots of laughter aur bohot saara pyaar. I hope we get to celebrate countless birthdays together. 🥹💗
 
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(0.075, now + 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + (note.d / 1000) * 1.25);
+Sending you the biggest, tightest and warmest hug everrr! 🫂
 
-            osc.connect(gain);
-            overtone.connect(overtoneGain);
-            overtoneGain.connect(gain);
-            gain.connect(synthCtx.destination);
+Happiest Birthday once again, my baby Panda! Stay happy, stay blessed and keep being the adorable little you. 🎂💕`
+    };
 
-            osc.start(now);
-            overtone.start(now);
-            osc.stop(now + (note.d / 1000) * 1.3);
-            overtone.stop(now + (note.d / 1000) * 1.3);
+    // Render wish text and Polaroid photo (hides Polaroid frame gracefully if photo.jpg is not uploaded)
+    function renderContent() {
+      document.getElementById('wish-text-display').textContent = config.wishText;
+      document.getElementById('polaroid-caption-display').textContent = config.photoCaption;
 
-            synthTimer = setTimeout(playNext, note.d + 90);
-          }
-          playNext();
-        } catch (err) {
-          console.error('Music box audio error:', err);
+      const polaroidWrapper = document.getElementById('polaroid-wrapper');
+      const imgEl = document.getElementById('polaroid-img');
+      imgEl.src = config.photoSrc || './photo.jpg';
+      imgEl.onerror = function () {
+        if (polaroidWrapper) polaroidWrapper.classList.add('hidden');
+      };
+    }
+    renderContent();
+
+    // =========================================================
+    // BUILT-IN WEB AUDIO API MUSIC-BOX 'HAPPY BIRTHDAY' MELODY
+    // =========================================================
+    const musicBtn = document.getElementById('music-btn');
+    const musicLabel = document.getElementById('music-label');
+    const musicIcon = document.getElementById('music-icon');
+
+    let isMusicPlaying = false;
+    let synthCtx = null;
+    let synthTimer = null;
+
+    // Happy Birthday melody frequencies & durations (ms)
+    const bdayNotes = [
+      { f: 261.63, d: 350 }, { f: 261.63, d: 200 }, { f: 293.66, d: 550 }, { f: 261.63, d: 550 }, { f: 349.23, d: 550 }, { f: 329.63, d: 950 },
+      { f: 261.63, d: 350 }, { f: 261.63, d: 200 }, { f: 293.66, d: 550 }, { f: 261.63, d: 550 }, { f: 392.00, d: 550 }, { f: 349.23, d: 950 },
+      { f: 261.63, d: 350 }, { f: 261.63, d: 200 }, { f: 523.25, d: 550 }, { f: 440.00, d: 550 }, { f: 349.23, d: 550 }, { f: 329.63, d: 550 }, { f: 293.66, d: 900 },
+      { f: 466.16, d: 350 }, { f: 466.16, d: 200 }, { f: 440.00, d: 550 }, { f: 349.23, d: 550 }, { f: 392.00, d: 550 }, { f: 349.23, d: 1000 }
+    ];
+
+    let noteIdx = 0;
+
+    function startBirthdaySynth() {
+      try {
+        if (!synthCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          synthCtx = new AC();
         }
-      }
+        if (synthCtx.state === 'suspended') synthCtx.resume();
+        clearTimeout(synthTimer);
 
-      function startMusic() {
-        if (isMusicPlaying) return;
+        function playNext() {
+          if (!isMusicPlaying) return;
+          const note = bdayNotes[noteIdx % bdayNotes.length];
+          noteIdx++;
+
+          const now = synthCtx.currentTime;
+          const osc = synthCtx.createOscillator();
+          const overtone = synthCtx.createOscillator();
+          const gain = synthCtx.createGain();
+          const overtoneGain = synthCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(note.f, now);
+
+          overtone.type = 'triangle';
+          overtone.frequency.setValueAtTime(note.f * 2, now);
+
+          overtoneGain.gain.setValueAtTime(0.014, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.075, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (note.d / 1000) * 1.25);
+
+          osc.connect(gain);
+          overtone.connect(overtoneGain);
+          overtoneGain.connect(gain);
+          gain.connect(synthCtx.destination);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + (note.d / 1000) * 1.3);
+          overtone.stop(now + (note.d / 1000) * 1.3);
+
+          synthTimer = setTimeout(playNext, note.d + 90);
+        }
+        playNext();
+      } catch (err) {
+        console.error('Music box audio error:', err);
+      }
+    }
+
+    function startMusic() {
+      if (isMusicPlaying) return;
+      isMusicPlaying = true;
+      document.getElementById('top-controls').classList.remove('hidden');
+      musicLabel.textContent = 'Playing Music';
+      musicIcon.textContent = '🎵';
+      startBirthdaySynth();
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        isMusicPlaying = false;
+        clearTimeout(synthTimer);
+        musicLabel.textContent = 'Music Paused';
+        musicIcon.textContent = '🔇';
+      } else {
         isMusicPlaying = true;
-        topControls.classList.remove('hidden');
         musicLabel.textContent = 'Playing Music';
         musicIcon.textContent = '🎵';
         startBirthdaySynth();
       }
+    }
 
-      function toggleMusic() {
-        if (isMusicPlaying) {
-          isMusicPlaying = false;
-          clearTimeout(synthTimer);
-          musicLabel.textContent = 'Music Paused';
-          musicIcon.textContent = '🔇';
-        } else {
-          isMusicPlaying = true;
-          musicLabel.textContent = 'Playing Music';
-          musicIcon.textContent = '🎵';
-          startBirthdaySynth();
-        }
+    musicBtn.addEventListener('click', toggleMusic);
+
+    // =========================================================
+    // ACT 1: MIDNIGHT COUNTDOWN LOCK LOGIC
+    // =========================================================
+    const act1Lock = document.getElementById('act1-lock');
+    const experienceFlow = document.getElementById('experience-flow');
+    const midnightUnlockBtn = document.getElementById('midnight-unlock-btn');
+    const cdHours = document.getElementById('cd-hours');
+    const cdMins = document.getElementById('cd-mins');
+    const cdSecs = document.getElementById('cd-secs');
+
+    function updateCountdown() {
+      const target = new Date(config.unlockISO).getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        cdHours.textContent = '00';
+        cdMins.textContent = '00';
+        cdSecs.textContent = '00';
+        midnightUnlockBtn.disabled = false;
+        midnightUnlockBtn.textContent = '✨ Enter Your 21st Birthday Surprise';
+        midnightUnlockBtn.className = 'w-full py-4 px-6 rounded-2xl font-bold text-sm tracking-wide transition-all duration-300 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white shadow-lg shadow-rose-500/40 cursor-pointer active:scale-95';
+        return;
       }
 
-      musicBtn.addEventListener('click', toggleMusic);
-<!-- ... existing code ... -->
-      function enterExperience() {
-        act1Lock.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
-        experienceFlow.classList.remove('hidden');
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
 
+      cdHours.textContent = String(hours).padStart(2, '0');
+      cdMins.textContent = String(mins).padStart(2, '0');
+      cdSecs.textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function enterExperience() {
+      act1Lock.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+      experienceFlow.classList.remove('hidden');
+      setTimeout(() => {
+        act1Lock.style.display = 'none';
+      }, 650);
+    }
+
+    midnightUnlockBtn.addEventListener('click', () => {
+      if (!midnightUnlockBtn.disabled) {
+        enterExperience();
+      }
+    });
+
+    // =========================================================
+    // ACT 2: CANDLE BLOWING (MICROPHONE + TAP FALLBACK)
+    // =========================================================
+    let candlesLit = [true, true, true];
+    let micStream = null;
+    let micInterval = null;
+
+    function extinguishNextCandle() {
+      const idx = candlesLit.findIndex(lit => lit === true);
+      if (idx === -1) return;
+
+      candlesLit[idx] = false;
+      const flameGroup = document.querySelectorAll(`.candle-unit[data-candle="${idx}"] .flame`);
+      flameGroup.forEach(el => el.classList.add('blown-out'));
+
+      const smokeEl = document.getElementById(`smoke-${idx}`);
+      if (smokeEl) smokeEl.classList.add('active');
+
+      // Check if all candles are out
+      if (candlesLit.every(lit => !lit)) {
+        onAllCandlesOut();
+      }
+    }
+
+    function extinguishAllCandles() {
+      [0, 1, 2].forEach((idx, i) => {
         setTimeout(() => {
-          act1Lock.style.display = 'none';
-        }, 650);
+          if (candlesLit[idx]) extinguishNextCandle();
+        }, i * 220);
+      });
+    }
+
+    function onAllCandlesOut() {
+      // Stop microphone if active
+      if (micInterval) clearInterval(micInterval);
+      if (micStream) micStream.getTracks().forEach(t => t.stop());
+
+      // Light up the room, start Happy Birthday music-box melody & burst confetti
+      document.body.classList.add('room-lit');
+      const halo = document.getElementById('candle-halo');
+      if (halo) halo.setAttribute('opacity', '0');
+
+      document.getElementById('candle-heading').textContent = 'Wish Made! Happy 21st Birthday! 🎂✨';
+      document.getElementById('candle-subtext').textContent = 'May every single wish you just made come true, meri jaan!';
+      document.getElementById('blow-controls').classList.add('hidden');
+
+      startMusic();
+      launchConfetti(120);
+
+      // Unlock Act 3 Cake Cutting
+      const act3 = document.getElementById('act3-cake-cut');
+      act3.classList.remove('hidden');
+      setTimeout(() => {
+        act3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 900);
+    }
+
+    // Individual candle tap
+    document.querySelectorAll('.candle-unit').forEach(unit => {
+      unit.addEventListener('click', () => {
+        const idx = Number(unit.getAttribute('data-candle'));
+        if (candlesLit[idx]) {
+          candlesLit[idx] = false;
+          unit.querySelectorAll('.flame').forEach(el => el.classList.add('blown-out'));
+          const smokeEl = document.getElementById(`smoke-${idx}`);
+          if (smokeEl) smokeEl.classList.add('active');
+          if (candlesLit.every(lit => !lit)) onAllCandlesOut();
+        }
+      });
+    });
+
+    document.getElementById('tap-blow-btn').addEventListener('click', extinguishAllCandles);
+
+    // Microphone Blow Detection
+    document.getElementById('mic-btn').addEventListener('click', async () => {
+      const micStatus = document.getElementById('mic-status');
+      const micBtn = document.getElementById('mic-btn');
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+        const source = audioCtx.createMediaStreamSource(micStream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+        micBtn.textContent = '🎙️ Mic Active — Blow Now!';
+        micStatus.classList.remove('hidden');
+
+        let blowCooldown = false;
+        micInterval = setInterval(() => {
+          analyser.getByteFrequencyData(dataArray);
+          // Focus on low-frequency wind rumble from blowing
+          let lowSum = 0;
+          for (let i = 0; i < 16; i++) lowSum += dataArray[i];
+          const avg = lowSum / 16;
+
+          if (avg > 62 && !blowCooldown) {
+            blowCooldown = true;
+            extinguishNextCandle();
+            setTimeout(() => { blowCooldown = false; }, 380);
+          }
+        }, 90);
+      } catch (err) {
+        micStatus.textContent = 'Mic permission blocked—just tap the button below to blow out your candles! 💨';
+        micStatus.classList.remove('hidden');
+      }
+    });
+
+    // =========================================================
+    // ACT 3: CAKE CUTTING & BRANCHING BITE CHOICE
+    // =========================================================
+    let cakeSliced = false;
+
+    function sliceCake() {
+      if (cakeSliced) return;
+      cakeSliced = true;
+
+      const guideLine = document.getElementById('cut-guide-line');
+      if (guideLine) guideLine.style.display = 'none';
+
+      const sliceBadge = document.getElementById('slice-badge-wrapper');
+      if (sliceBadge) sliceBadge.classList.add('hidden');
+
+      const leftHalf = document.getElementById('cake-left-half');
+      if (leftHalf) leftHalf.style.transform = 'translateX(-8px) rotate(-1.5deg)';
+
+      document.getElementById('cut-cake-btn').classList.add('hidden');
+      document.getElementById('cut-instruction').textContent = 'Freshly sliced! Now choose who gets the very first bite...';
+      document.getElementById('bite-choice-box').classList.remove('hidden');
+      launchConfetti(60);
+    }
+
+    document.getElementById('cut-cake-btn').addEventListener('click', sliceCake);
+
+    // Swipe / tap detection on the cake SVG
+    const cakeCutZone = document.getElementById('cake-cut-zone');
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    cakeCutZone.addEventListener('touchstart', e => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    cakeCutZone.addEventListener('touchend', e => {
+      const dx = Math.abs(e.changedTouches[0].clientX - touchStartX);
+      const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+      if (dx > 20 || dy > 20) sliceCake();
+    }, { passive: true });
+
+    cakeCutZone.addEventListener('click', sliceCake);
+
+    function handleBiteChoice(type) {
+      const outcomeBox = document.getElementById('bite-outcome-box');
+      const outcomeEmoji = document.getElementById('bite-outcome-emoji');
+      const outcomeText = document.getElementById('bite-outcome-text');
+
+      outcomeBox.classList.remove('hidden');
+
+      if (type === 'self') {
+        outcomeEmoji.textContent = '😋🍰✨';
+        outcomeText.textContent = 'Self-love first, obviously! It’s YOUR 21st birthday after all—enjoy every sweet bite, baby Panda (just save a little piece for me when we meet!).';
+      } else {
+        outcomeEmoji.textContent = '🥹❤️🍰';
+        outcomeText.textContent = 'Sharing your very first birthday bite with me?! Best gift ever. Consider me officially fed and smiling from ear to ear!';
       }
 
-      midnightUnlockBtn.addEventListener('click', () => {
-        if (!midnightUnlockBtn.disabled) enterExperience();
+      launchConfetti(75);
+
+      // Reveal Act 4 (2005-2026 & Birthday Letter)
+      const act4 = document.getElementById('act4-letter');
+      act4.classList.remove('hidden');
+      setTimeout(() => {
+        act4.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 950);
+    }
+
+    document.getElementById('choice-self').addEventListener('click', () => handleBiteChoice('self'));
+    document.getElementById('choice-you').addEventListener('click', () => handleBiteChoice('you'));
+
+    // =========================================================
+    // ACT 4: WAX SEAL REVEAL
+    // =========================================================
+    document.getElementById('open-seal-btn').addEventListener('click', () => {
+      document.getElementById('letter-sealed-view').classList.add('hidden');
+      document.getElementById('letter-open-view').classList.remove('hidden');
+      launchConfetti(100);
+    });
+
+    document.getElementById('replay-confetti-btn').addEventListener('click', () => {
+      launchConfetti(110);
+    });
+
+    // =========================================================
+    // LIGHTWEIGHT CONFETTI ENGINE
+    // =========================================================
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animRunning = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count = 80) {
+      const colors = ['#f43f5e', '#fbbf24', '#ec4899', '#a855f7', '#38bdf8', '#fb7185'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3.5,
+          vy: 2.5 + Math.random() * 4.2,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 8
+        });
+      }
+      if (!animRunning) {
+        animRunning = true;
+        requestAnimationFrame(animateConfetti);
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
       });
-<!-- ... existing code ... -->
-        // Light up the room, start Happy Birthday music-box melody & burst confetti
-        document.body.classList.add('room-lit');
-        const halo = document.getElementById('candle-halo');
-        if (halo) halo.setAttribute('opacity', '0');
 
-        document.getElementById('candle-heading').textContent = 'Wish Made! Happy 21st Birthday! 🥳✨';
-        document.getElementById('candle-subtext').textContent =
-          'May every single wish you just made come true, meri jaan!';
-        document.getElementById('blow-controls').classList.add('hidden');
-
-        startMusic();
-        launchConfetti(120);
-
-        // Unlock Act 3 Cake Cutting
-<!-- ... existing code ... -->
+      particles = particles.filter(p => p.y < canvas.height + 30);
+      if (particles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        animRunning = false;
+      }
+    }
+  </script>
+</body>
+</html>
